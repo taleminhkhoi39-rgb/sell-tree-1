@@ -9,20 +9,31 @@
 
   <body>
     <div id="main">
-      <form action="" id="login-form">
+      <form id="login-form" autocomplete="off">
         <h2><span>Sign </span>in</h2>
 
         <div class="input-group">
           <label for="username">Username</label>
-          <input type="username" id="username" />
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+          />
         </div>
 
         <div class="input-group">
           <label for="password">Password</label>
-          <input type="password" id="password" />
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+          />
         </div>
 
-        <button class="login-btn">Sign in</button>
+        <button type="submit" class="login-btn">Sign in</button>
+        <div id="msg"></div>
 
         <p class="nav">
           Don't have an account?
@@ -30,6 +41,6 @@
         </p>
       </form>
     </div>
-    <script></script>
+    <script src="../js/auth.js"></script>
   </body>
 </html>

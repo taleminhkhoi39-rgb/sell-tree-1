@@ -1,0 +1,64 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Shurub Plants",
+      "price": "118.61$",
+      "image": "../assets/images/logo-spck1.jpg",
+      "description": "Đẹp, dễ trồng.",
+      "care": "Tưới 2 lần/tuần, để nơi có ánh sáng gián tiếp.",
+      "origin": "Việt Nam",
+      "height": "30cm"
+    },
+    {
+      "id": 2,
+      "name": "Roses Plants",
+      "price": "95$-99$",
+      "image": "../assets/images/logo-spck2.jpg",
+      "description": "Nhỏ gọn, thích hợp để góc học tập",
+      "care": "Tưới 3 lần/tuần, để nơi có bòng râm.",
+      "origin": "Mỹ",
+      "height": "30cm-40cm"
+    },
+    {
+      "id": 3,
+      "name": "Red flower",
+      "price": "1109$",
+      "image": "../assets/images/logo-spck3.jpg",
+      "description": "Màu sắc tương sáng, hơi khó trồng",
+      "care": "Tưới 1 lần/ngày, tưới nước thường xuyên.",
+      "origin": "Mỹ",
+      "height": "25cm-35cm"
+    },
+    {
+      "id": 4,
+      "name": "Quince Bonsai",
+      "price": "149.30$",
+      "image": "../assets/images/logo-spck4.jpg",
+      "description": "Sang trọng, quý phái",
+      "care": "Tưới 2 lần/tuần, để nơi có ánh sáng.",
+      "origin": "Úc",
+      "height": "30cm-40cm"
+    },
+    {
+      "id": 5,
+      "name": "Quart Pot",
+      "price": "109.15$",
+      "image": "../assets/images/logo-spck5.jpg",
+      "description": "Nhỏ nhắn, gọn gàng",
+      "care": "Tưới 2 lần/tuần, để nơi có sáng vừa đủ.",
+      "origin": "Việt Nam",
+      "height": "10cm-15cm"
+    },
+    {
+      "id": 6,
+      "name": "Pyracantha Bonsai",
+      "price": "180.50$",
+      "image": "../assets/images/logo-spck6.jpg",
+      "description": "Kích thước lớn, tán rộng",
+      "care": "Tưới 4 lần/tuần, thích hợp để trước cửa hay trang trí góc phòng",
+      "origin": "Mỹ",
+      "height": "50cm-60cm"
+    }
+  ]
+}

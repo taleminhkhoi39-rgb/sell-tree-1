@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sell tree</title>
+    <link rel="stylesheet" href="../assets/css/style1.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Stalemate&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- HEADER --------------------------------------------------------------------------------------------------------------->
+    <header id="header">
+      <div class="container">
+        <!-- để giới hạn chiều rộng của nội dung và căn nội dung vào giữa trang -->
+        <div class="logo">
+          <img src="../assets/images/logo_header.png" alt="The Green logo" />
+        </div>
+        <div class="nav-bar">
+          <a href="#">Home</a>
+          <!-- <a href="#">Shop</a> -->
+          <a href="#">Product</a>
+          <a href="#">About Us</a>
+          <a href="#">Pages</a>
+          <a href="#">Blog</a>
+        </div>
+        <!-- Chưa đăng nhập: hiện Login + Register.
+             Đã đăng nhập: auth.js thay bằng "Hi, username" + Logout -->
+        <div class="register" id="auth-box">
+          <a href="login1.html">Login</a>
+          <a href="register1.html">Register</a>
+        </div>
+      </div>
+    </header>
+    <!-----------------------------------------------------------------CONTENT----------------------------------------------------->>
+    <div id="product-list"></div>
+
+    <script src="../js/get_data.js"></script>
+  </body>
+</html>

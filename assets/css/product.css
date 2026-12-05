@@ -1,0 +1,74 @@
+* {
+  margin: 0; /* xóa khoảng cách mặc định của trình duyệt */
+  box-sizing: border-box;
+  /* giúp kích thước phần tử bao gồm cả padding và border, dễ kiểm soát bố cục hơn */
+}
+
+.container {
+  width: 1024px;
+  margin: auto; /* căn phần tử vào giữa. */
+}
+
+/* HEADER */
+#header {
+  background-color: white;
+  padding: 40px 0;
+  /* khoảng cách bên trong trên dươi 40,trái phải 0 */
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+#header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-bar a {
+  color: black;
+  text-decoration: none; /* loại bỏ gạch chân */
+  margin-left: 4px;
+  /*  khoảng cách bên ngoài ở phía bên trái của một phần tử cách 50px*/
+  padding: 0 10px;
+}
+
+.nav-bar a:hover {
+  /* khi chạm vào sẽ đổi màu */
+  color: green;
+}
+
+.register a {
+  /*   width: 190x; */
+  color: black;
+  text-decoration: none; /* loại bỏ gạch chân */
+  margin-left: 4px; /* khoảng cách bên ngoài bên trái là 4px */
+  padding: 0 10px;
+}
+
+.register a:hover {
+  color: green;
+}
+/* MUỐN CHO 1THK LUN Ở GIỮA THÌ 2 THK CÒN LẠI PHẢI = NHAU */
+
+.logo {
+  margin: 0; /* trên dưới =0, trái phải tự động chia đều */
+  font-size: 30px; /* chữ to hơn 30px */
+}
+/*------------------------CONTENT( MAIN)-----------------------------------------------   */
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product {
+  border: 1px solid #ccc;
+  padding: 15px;
+}
+
+.product img {
+  width: 150px; /* chiều rộng ảnh */
+  height: 150px; /* chiều cao ảnh */
+  object-fit: cover; /* ảnh không bị méo, tự cắt vừa khung */
+  display: block;
+  margin: 10px auto; /* căn ảnh vào giữa thẻ */
+}
