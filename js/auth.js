@@ -1,8 +1,10 @@
 // ================= CẤU HÌNH =================
 // Tất cả các trang nằm cùng thư mục /pages/ nên dùng đường dẫn tương đối.
 // Nếu file trang chủ của bạn tên khác, chỉ cần đổi ở đây.
-const HOME_PAGE = "index.html";
-const LOGIN_PAGE = "login1.html";
+const IN_PAGES = location.pathname.includes("/pages/");
+const ROOT = IN_PAGES ? "../" : "./";
+const HOME_PAGE = ROOT + "index.html";
+const LOGIN_PAGE = ROOT + "pages/login1.html";
 
 // ================= HÀM DÙNG CHUNG =================
 function getUsers() {
@@ -107,7 +109,7 @@ const loginForm = document.getElementById("login-form");
 if (loginForm) {
   // Đã đăng nhập rồi thì vào thẳng trang chủ
   if (getCurrentUser()) {
-    location.href = "index.html"; //HOME_PAGE
+    location.href = HOME_PAGE;
   }
 
   // Vừa đăng ký xong: điền sẵn username và báo thành công
@@ -146,7 +148,7 @@ if (loginForm) {
     // Lưu phiên đăng nhập (không lưu mật khẩu)
     const session = { id: user.id, name: user.name, email: user.email }; // Lưu phiên đăng nhập (không lưu mật khẩu)
     localStorage.setItem("currentUser", JSON.stringify(session));
-    location.href = "HOME_PAGE"; //HOME_PAGE
+    location.href = HOME_PAGE; // thay cho "HOME_PAGE" (chuỗi)
   });
 }
 

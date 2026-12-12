@@ -1,19 +1,20 @@
 * {
   margin: 0; /* xóa khoảng cách mặc định của trình duyệt */
   box-sizing: border-box;
-  /* giúp kích thước phần tử bao gồm cả padding và border, dễ kiểm soát bố cục hơn */
+  /* kích thước phần tử bao gồm cả padding và border, dễ kiểm soát bố cục hơn */
 }
 
 .container {
   width: 1024px;
-  margin: auto; /* căn phần tử vào giữa. */
+  margin: auto; /* căn phần tử vào giữa */
 }
 
-/* HEADER */
+/* ----------------------- HEADER ----------------------- */
 #header {
+  position: relative; /* FIX: để z-index có tác dụng */
+  z-index: 10; /* FIX: header nằm trên #main (vì #main có margin-top âm) */
   background-color: white;
   padding: 40px 0;
-  /* khoảng cách bên trong trên dươi 40,trái phải 0 */
   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
 }
 
@@ -25,37 +26,32 @@
 
 .nav-bar a {
   color: black;
-  text-decoration: none; /* loại bỏ gạch chân */
+  text-decoration: none; /* bỏ gạch chân */
   margin-left: 4px;
-  /*  khoảng cách bên ngoài ở phía bên trái của một phần tử cách 50px*/
   padding: 0 10px;
 }
 
 .nav-bar a:hover {
-  /* khi chạm vào sẽ đổi màu */
-  color: green;
+  color: green; /* đổi màu khi rê chuột */
 }
 
 .register a {
-  /*   width: 190x; */
   color: black;
-  text-decoration: none; /* loại bỏ gạch chân */
-  margin-left: 4px;/* khoảng cách bên ngoài bên trái là 4px */
+  text-decoration: none;
+  margin-left: 4px;
   padding: 0 10px;
 }
 
 .register a:hover {
   color: green;
 }
-/* MUỐN CHO 1THK LUN Ở GIỮA THÌ 2 THK CÒN LẠI PHẢI = NHAU */
 
 .logo {
-  margin: 0; /* trên dưới =0, trái phải tự động chia đều */
-  font-size: 30px; /* chữ to hơn 30px */
+  margin: 0;
+  font-size: 30px;
 }
 
-/* -----------------------CONTENT( MAIN)-----------------------------------------------   */
-
+/* ----------------------- CONTENT (MAIN) ----------------------- */
 .heading-section {
   display: flex;
   flex-direction: column;
@@ -64,17 +60,17 @@
 }
 
 #main {
-  height: fit-content; /* kích thước phần tử sẽ vừa đủ với nội dung bên trong */
-  margin-top: -115px; /* số dương thì hình kéo xuống còn âm thì kéo lên */
-  padding-top: 250px; /* làm cho chữ h2 xuống dưới */
-  background-image: url("/assets/images/logoback-spck1.jpg");
+  height: fit-content;
+  margin-top: -115px; /* kéo #main lên sát header */
+  padding-top: 250px; /* đẩy chữ h2 xuống dưới */
+  /* FIX: đường dẫn tương đối tính từ vị trí file CSS (assets/css/) */
+  background-image: url("../images/logoback-spck1.jpg");
   background-repeat: no-repeat;
-  background-size: cover; /* phóng to ảnh nền sao cho ảnh phủ kín toàn bộ phần tử. */
+  background-size: cover;
   background-color: white;
 }
 
 #main .container {
-  /*   position: relative; */
   display: flex;
   flex-direction: column;
 }
@@ -106,7 +102,7 @@
   flex-direction: column;
   gap: 10px;
   padding-top: 35px;
-  margin-top: 250px;
+  margin-top: 120px; /* FIX: giảm từ 250px để bớt khoảng trống lớn */
   align-items: center;
 }
 
@@ -121,6 +117,7 @@
   font-size: 40px;
 }
 
+/* ----------------------- SẢN PHẨM ----------------------- */
 .product h3 {
   color: #7b7873;
   text-align: center;
@@ -131,12 +128,15 @@
 }
 
 .product_card {
-  width: 32%; /* là 32% của container vì 1 hàng có ba cái */
+  width: 32%; /* 1 hàng có 3 card */
 }
 
 .product img {
-  /* là 100a5 của cái product card */
+  /* FIX: đặt kích thước rõ ràng, cắt gọn không làm méo ảnh */
+  display: block;
   width: 100%;
+  height: 320px;
+  object-fit: cover;
 }
 
 .product_cards {
@@ -153,18 +153,24 @@
   text-align: center;
 }
 
+/* ----------------------- BANNER 3 ẢNH ----------------------- */
 .image1 {
   display: flex;
   justify-content: space-between;
   gap: 35px;
-  padding: 20px; /* khoảng cach trái phải trên dưới trong image*/
+  padding: 20px;
 }
 
 .image1 img {
-  width: 33.33%;
+  /* FIX: để flex tự chia đều 3 ảnh, không bị méo */
+  flex: 1;
+  min-width: 0;
+  width: 0;
   height: 400px;
+  object-fit: cover;
 }
 
+/* ----------------------- TIÊU ĐỀ PHẦN ----------------------- */
 .end {
   display: flex;
   flex-direction: column;
@@ -185,14 +191,19 @@
   font-size: 40px;
 }
 
-.image2 img {
-  border-radius: 50%;
-}
-
+/* ----------------------- TESTIMONIALS ----------------------- */
 .image2 {
   display: flex;
   justify-content: space-around;
   margin-top: 80px;
+}
+
+.image2 img {
+  /* FIX: avatar có kích thước cố định */
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .picture1 {
@@ -207,6 +218,7 @@
   margin: 0 auto;
 }
 
+/* ----------------------- BLOG ----------------------- */
 .list_decorations {
   display: flex;
   justify-content: space-between;
@@ -218,33 +230,35 @@
   flex: 1; /* mỗi khối chiếm đều không gian */
   display: flex;
   flex-direction: column; /* ảnh trên, chữ dưới */
-  align-items: center; /* căn giữa nội dung theo chiều ngang */
-  text-align: center; /* căn giữa chữ */
+  align-items: center;
+  text-align: center;
 }
 
 .decoration img {
-  width: 100%; /* ảnh vừa khung decoration */
-  max-width: 450px; /* giới hạn ảnh nhỏ lại */
-  height: auto; /* giữ tỉ lệ gốc */
-  object-fit: cover; /* cắt gọn nếu ảnh không cùng tỉ lệ */
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: cover;
 }
 
 .decoration_content {
-  margin-top: 10px; /* khoảng cách giữa ảnh và chữ */
+  margin-top: 10px;
 }
 
 .decoration_content h4 {
-  font-family: "Source Sans Pro", cursive;
+  font-family: "Source Sans 3", sans-serif; /* FIX: đúng tên font đã nạp */
 }
+
 .decoration_content h2 {
   font-family: "Cormorant", serif;
   color: #47443d;
 }
 
+/* ----------------------- CONTACT ----------------------- */
 #border {
   margin-top: 40px;
   height: 300px;
-  background-image: url(../images/logo_border.jpg);
+  background-image: url("../images/logo_border.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   display: flex;
@@ -264,10 +278,10 @@
   font-family: "Cormorant", serif;
   font-size: 50px;
 }
-/* -----------------------------FOOTER-------------------------------- */
 
+/* ----------------------- FOOTER ----------------------- */
 #footer {
-  margin-top: 45px; /* cách bên trên 45px */
+  margin-top: 45px;
   display: flex;
   justify-content: space-around;
 }
@@ -282,6 +296,7 @@
   color: #878581;
 }
 
+/* FIX: bỏ khai báo .footer_contact bị trùng */
 .footer_contact {
   display: flex;
   flex-direction: column;
@@ -292,16 +307,14 @@
   color: #878581;
 }
 
-.footer_contact {
+/* FIX: flex column đặt ở container để các link xếp thành cột */
+.button_content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
 }
 
 .button_content a {
   color: #878581;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  text-decoration: none; /* m6t1 gạch chân */
+  text-decoration: none;
 }

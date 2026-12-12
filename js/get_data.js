@@ -1,35 +1,29 @@
-fetch("http://localhost:3000/products")// Lấy dữ liệu từ API
-  .then(function (response) {// Chuyển dữ liệu về dạng JSON
-    return response.json();// Chuyển dữ liệu về dạng JSON
+const list = document.getElementById("product-list");
+
+// Đường dẫn tính từ trang product.html (nằm trong pages/)
+fetch("../data.json")
+  .then((res) => {
+    if (!res.ok) throw new Error("Không tải được dữ liệu");
+    return res.json();
   })
-  .then(function (data) {// Xử lý dữ liệu JSON
-    data.forEach(function (product) {// Duyệt qua từng sản phẩm trong dữ liệu JSON
-      let imageHTML = "";// Khởi tạo biến imageHTML để chứa HTML của ảnh sản phẩm
+  .then((data) => {
+    data.products.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "product";
 
-      if (product.image) {// Nếu sản phẩm có ảnh thì tạo HTML để hiển thị ảnh
-        imageHTML = `
-                    <img src="${product.image}" style="width:170px; height:180px; object-fit:cover; display:block; margin:10px auto;">
-                `;
-      }
+      card.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" />
+        <h3>${p.name}</h3>
+        <p class="price">${p.price}</p>
+        <p>${p.description}</p>
+        <p><b>Chăm sóc:</b> ${p.care}</p>
+        <p><b>Xuất xứ:</b> ${p.origin}</p>
+        <p><b>Chiều cao:</b> ${p.height}</p>
+      `;
 
-      document.getElementById("product-list").innerHTML += `
-                <div class="product">
-                    <h2>${product.name}</h2>
-
-                    <p>Giá: ${product.price}</p>
-
-                    ${imageHTML}
-
-                    <p>Mô tả: ${product.description}</p>
-
-                    <p>Cách chăm sóc: ${product.care}</p>
-
-                    <p>Xuất xứ: ${product.origin}</p>
-
-                    <p>Chiều cao: ${product.height}</p>
-
-                    <hr>
-                </div>
-            `;
+      list.appendChild(card);
     });
+  })
+  .catch((err) => {
+    list.textContent = "Lỗi: " + err.message;
   });
