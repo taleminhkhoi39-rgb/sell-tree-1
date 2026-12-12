@@ -1,12 +1,12 @@
-fetch("http://localhost:3000/products")
-  .then(function (response) {
-    return response.json();
+fetch("http://localhost:3000/products")// Lấy dữ liệu từ API
+  .then(function (response) {// Chuyển dữ liệu về dạng JSON
+    return response.json();// Chuyển dữ liệu về dạng JSON
   })
-  .then(function (data) {
-    data.forEach(function (product) {
-      let imageHTML = "";
+  .then(function (data) {// Xử lý dữ liệu JSON
+    data.forEach(function (product) {// Duyệt qua từng sản phẩm trong dữ liệu JSON
+      let imageHTML = "";// Khởi tạo biến imageHTML để chứa HTML của ảnh sản phẩm
 
-      if (product.image) {
+      if (product.image) {// Nếu sản phẩm có ảnh thì tạo HTML để hiển thị ảnh
         imageHTML = `
                     <img src="${product.image}" style="width:170px; height:180px; object-fit:cover; display:block; margin:10px auto;">
                 `;
